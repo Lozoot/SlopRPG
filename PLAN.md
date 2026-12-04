@@ -45,11 +45,11 @@ _Status: all tasks done and the blank screen works locally. Waiting on GitHub Pa
 **Done when:** actions cost time and energy, and sleeping advances the day.
 
 ## Phase 4: Core buildings ✅ MVP
-- [ ] Gym: train for +Strength
-- [ ] Library: study for +Intelligence
-- [ ] Bar: socialize for +Charm (costs money)
-- [ ] Home: sleep
-- [ ] Opening hours per building in the data file
+- [x] Gym: train for +Strength
+- [x] Library: study for +Intelligence
+- [x] Bar: socialize for +Charm (costs money)
+- [x] Home: sleep
+- [x] Opening hours per building in the data file
 
 **Done when:** you can train each stat.
 

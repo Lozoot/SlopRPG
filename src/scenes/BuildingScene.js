@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { doAction, describeCost } from '../systems/actions.js';
+import { doAction, describeCost, describeHours } from '../systems/actions.js';
 import { makeButton } from '../ui/button.js';
 import { playAreaMusic } from '../audio/music.js';
 
@@ -29,6 +29,16 @@ export default class BuildingScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
+    this.add
+      .text(width / 2, 150, describeHours(b), {
+        fontFamily: 'Arial, sans-serif',
+        fontSize: '18px',
+        color: '#ffffff',
+        stroke: '#000000',
+        strokeThickness: 3,
+      })
+      .setOrigin(0.5);
+
     // One button per action listed in buildings.json
     const actions = b.actions || [];
     if (actions.length === 0) {
@@ -42,7 +52,7 @@ export default class BuildingScene extends Phaser.Scene {
     }
     actions.forEach((action, i) => {
       const label = `${action.label}  (${describeCost(action)})`;
-      makeButton(this, width / 2, 190 + i * 64, label, () => {
+      makeButton(this, width / 2, 210 + i * 64, label, () => {
         const result = doAction(b, action);
         this.showMessage(result.message, result.ok);
       });

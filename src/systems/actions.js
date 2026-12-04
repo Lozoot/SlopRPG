@@ -26,6 +26,12 @@ export function isOpen(building, hour = gameState.hour) {
   return hour >= building.open && hour < building.close;
 }
 
+// e.g. "Open 8:00 AM – 8:00 PM", or "Always open" if the data has no hours.
+export function describeHours(building) {
+  if (building.open == null || building.close == null) return 'Always open';
+  return `Open ${formatHour(building.open)} – ${formatHour(building.close)}`;
+}
+
 // Short cost summary for a button, e.g. "2h, 10 energy, $5".
 export function describeCost(action) {
   if (action.type === 'sleep') return 'ends the day';
@@ -44,6 +50,12 @@ export function checkAction(building, action) {
     return {
       ok: false,
       reason: `${building.name} is closed. Open ${formatHour(building.open)} to ${formatHour(building.close)}.`,
+    };
+  }
+  if (building.close != null && gameState.hour + (action.hours || 0) > building.close) {
+    return {
+      ok: false,
+      reason: `Not enough time. ${building.name} closes at ${formatHour(building.close)}.`,
     };
   }
   if (gameState.energy < (action.energy || 0)) {

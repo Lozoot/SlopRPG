@@ -7,12 +7,31 @@
   },
   {
     "id": "gym", "name": "Gym", "x": 520, "y": 160, "width": 300, "height": 260, "color": "#c0392b", "doorSide": "bottom",
+    "open": 6, "close": 22,
     "actions": [
       { "id": "train", "label": "Train", "hours": 2, "energy": 15, "money": 0, "effects": { "strength": 1 }, "message": "You trained." }
     ]
   },
-  { "id": "library", "name": "Library", "x": 1120, "y": 160, "width": 320, "height": 260, "color": "#2e86c1", "doorSide": "bottom" },
-  { "id": "bar", "name": "Bar", "x": 1560, "y": 200, "width": 240, "height": 200, "color": "#8e44ad", "doorSide": "bottom" },
-  { "id": "jobsite", "name": "Job Site", "x": 160, "y": 820, "width": 360, "height": 260, "color": "#d68910", "doorSide": "top" },
-  { "id": "store", "name": "Store", "x": 1180, "y": 840, "width": 300, "height": 220, "color": "#17a589", "doorSide": "top" }
+  {
+    "id": "library", "name": "Library", "x": 1120, "y": 160, "width": 320, "height": 260, "color": "#2e86c1", "doorSide": "bottom",
+    "open": 8, "close": 20,
+    "actions": [
+      { "id": "study", "label": "Study", "hours": 2, "energy": 5, "money": 0, "effects": { "intelligence": 1 }, "message": "You studied." }
+    ]
+  },
+  {
+    "id": "bar", "name": "Bar", "x": 1560, "y": 200, "width": 240, "height": 200, "color": "#8e44ad", "doorSide": "bottom",
+    "open": 16, "close": 24,
+    "actions": [
+      { "id": "socialize", "label": "Socialize", "hours": 2, "energy": 10, "money": 10, "effects": { "charm": 1 }, "message": "You chatted with the regulars." }
+    ]
+  },
+  {
+    "id": "jobsite", "name": "Job Site", "x": 160, "y": 820, "width": 360, "height": 260, "color": "#d68910", "doorSide": "top",
+    "open": 9, "close": 17
+  },
+  {
+    "id": "store", "name": "Store", "x": 1180, "y": 840, "width": 300, "height": 220, "color": "#17a589", "doorSide": "top",
+    "open": 9, "close": 21
+  }
 ]

@@ -7,6 +7,7 @@ import {
   getExitPoint,
   findBuildingAtDoor,
 } from '../systems/buildings.js';
+import { isOpen, formatHour } from '../systems/actions.js';
 import Player from '../entities/Player.js';
 import { playAreaMusic } from '../audio/music.js';
 
@@ -93,8 +94,14 @@ export default class TownScene extends Phaser.Scene {
 
     const building = findBuildingAtDoor(this.player.x, this.player.y);
     if (building) {
-      this.prompt.setText(`Press E to enter ${building.name}`).setVisible(true);
-      if (Phaser.Input.Keyboard.JustDown(this.enterKey)) {
+      if (!isOpen(building)) {
+        this.prompt
+          .setText(`${building.name} is closed (opens ${formatHour(building.open)})`)
+          .setVisible(true);
+      } else {
+        this.prompt.setText(`Press E to enter ${building.name}`).setVisible(true);
+      }
+      if (isOpen(building) && Phaser.Input.Keyboard.JustDown(this.enterKey)) {
         this.scene.start('BuildingScene', { building });
       }
     } else {
