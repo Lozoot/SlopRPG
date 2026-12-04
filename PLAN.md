@@ -64,10 +64,10 @@ _Status: all tasks done and the blank screen works locally. Waiting on GitHub Pa
 ---
 
 ## Phase 6: Store and inventory
-- [ ] Items defined in `src/data/items.json`
-- [ ] Store menu to buy items
-- [ ] Inventory screen (key: I)
-- [ ] Items give boosts or unlock things (e.g. energy drink, gym membership)
+- [x] Items defined in `src/data/items.json`
+- [x] Store menu to buy items
+- [x] Inventory screen (key: I)
+- [x] Items give boosts or unlock things (e.g. energy drink, gym membership)
 
 **Done when:** items persist and do something.
 

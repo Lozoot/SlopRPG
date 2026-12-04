@@ -22,6 +22,7 @@ export function newGame() {
     hour: START_HOUR,
     job: null, // id from src/data/jobs.json, or null if unemployed
     shiftsInJob: 0, // shifts worked since the last promotion
+    inventory: {}, // item id from src/data/items.json -> how many you have
   });
 }
 

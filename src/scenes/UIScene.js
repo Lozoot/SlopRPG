@@ -22,6 +22,14 @@ export default class UIScene extends Phaser.Scene {
         color: '#ffffff',
       })
       .setOrigin(0, 0.5);
+
+    this.add
+      .text(width - 12, BAR_HEIGHT / 2, '[I] Items', {
+        fontFamily: 'Arial, sans-serif',
+        fontSize: '18px',
+        color: '#ffe066',
+      })
+      .setOrigin(1, 0.5);
   }
 
   // Redraw every frame. setText skips the work when nothing changed.

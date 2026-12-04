@@ -4,8 +4,10 @@
 //     "effects": { "strength": 1 }, "message": "You trained." }
 // or { "id": "sleep", "label": "Sleep", "type": "sleep" }
 // Types "apply" and "work" are job actions, handled by jobs.js.
+// Type "buy" sells an item from items.json: { "id": "...", "type": "buy", "item": "energy_drink" }
 import { gameState, START_HOUR, DAY_END } from './GameState.js';
 import { currentJob, applyForJob, workShift } from './jobs.js';
+import { getItem, buyItem, checkBuy, actionBonus, unlockingItem } from './inventory.js';
 
 export const STAT_NAMES = {
   strength: 'Strength',
@@ -22,21 +24,40 @@ export function formatHour(hour) {
   return `${h12}:00 ${suffix}`;
 }
 
-// Buildings without "open"/"close" in the data are always open.
+// Buildings without "open"/"close" in the data are always open,
+// and so is a building the player owns an unlocking item for.
 export function isOpen(building, hour = gameState.hour) {
-  if (building.open == null || building.close == null) return true;
+  if (!hasHours(building)) return true;
   return hour >= building.open && hour < building.close;
 }
 
-// e.g. "Open 8:00 AM – 8:00 PM", or "Always open" if the data has no hours.
+// True if the building currently has opening hours that apply to the player.
+function hasHours(building) {
+  if (building.open == null || building.close == null) return false;
+  return !unlockingItem(building.id);
+}
+
+// e.g. "Open 8:00 AM – 8:00 PM", "Always open", or "Open 24 hours (Gym Membership)".
 export function describeHours(building) {
-  if (building.open == null || building.close == null) return 'Always open';
+  const item = unlockingItem(building.id);
+  if (item) return `Open 24 hours (${item.name})`;
+  if (!hasHours(building)) return 'Always open';
   return `Open ${formatHour(building.open)} – ${formatHour(building.close)}`;
+}
+
+// Button text for an action. Buy actions take their name from items.json.
+export function actionLabel(action) {
+  if (action.type === 'buy') {
+    const item = getItem(action.item);
+    return `${item.name}: ${item.short}`;
+  }
+  return action.label;
 }
 
 // Short cost summary for a button, e.g. "2h, 10 energy, $5".
 export function describeCost(action) {
   if (action.type === 'sleep') return 'ends the day';
+  if (action.type === 'buy') return `$${getItem(action.item).price}`;
   const parts = [];
   if (action.hours) parts.push(`${action.hours}h`);
   if (action.energy) parts.push(`${action.energy} energy`);
@@ -54,7 +75,7 @@ export function checkAction(building, action) {
       reason: `${building.name} is closed. Open ${formatHour(building.open)} to ${formatHour(building.close)}.`,
     };
   }
-  if (building.close != null && gameState.hour + (action.hours || 0) > building.close) {
+  if (hasHours(building) && gameState.hour + (action.hours || 0) > building.close) {
     return {
       ok: false,
       reason: `Not enough time. ${building.name} closes at ${formatHour(building.close)}.`,
@@ -65,6 +86,10 @@ export function checkAction(building, action) {
   }
   if (action.type === 'work' && !currentJob()) {
     return { ok: false, reason: "You don't work here. Apply for a job first." };
+  }
+  if (action.type === 'buy') {
+    const buy = checkBuy(getItem(action.item));
+    if (!buy.ok) return buy;
   }
   if (gameState.energy < (action.energy || 0)) {
     return { ok: false, reason: 'Not enough energy. Go home and sleep.' };
@@ -95,9 +120,16 @@ export function doAction(building, action) {
   // Job actions hand off to jobs.js
   if (action.type === 'apply') return { ok: true, message: applyForJob() };
   if (action.type === 'work') return { ok: true, message: workShift() };
+  if (action.type === 'buy') return buyItem(action.item);
+
+  // The action's own effects, plus any bonus from owned items
+  const effects = { ...(action.effects || {}) };
+  for (const [stat, extra] of Object.entries(actionBonus(action.id))) {
+    effects[stat] = (effects[stat] || 0) + extra;
+  }
 
   const gains = [];
-  for (const [stat, amount] of Object.entries(action.effects || {})) {
+  for (const [stat, amount] of Object.entries(effects)) {
     gameState.stats[stat] += amount;
     gains.push(`+${amount} ${STAT_NAMES[stat]}`);
   }

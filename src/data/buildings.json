@@ -36,6 +36,13 @@
   },
   {
     "id": "store", "name": "Store", "x": 1180, "y": 840, "width": 300, "height": 220, "color": "#17a589", "doorSide": "top",
-    "open": 9, "close": 21
+    "open": 9, "close": 21,
+    "actions": [
+      { "id": "buy_energy_drink", "type": "buy", "item": "energy_drink" },
+      { "id": "buy_library_card", "type": "buy", "item": "library_card" },
+      { "id": "buy_fancy_outfit", "type": "buy", "item": "fancy_outfit" },
+      { "id": "buy_gym_membership", "type": "buy", "item": "gym_membership" },
+      { "id": "buy_rgb_keyboard", "type": "buy", "item": "rgb_keyboard" }
+    ]
   }
 ]

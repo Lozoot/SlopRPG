@@ -87,6 +87,12 @@ export default class TownScene extends Phaser.Scene {
       .setVisible(false);
 
     this.enterKey = this.input.keyboard.addKey('E');
+
+    // I opens the inventory on top of the town (and pauses it)
+    this.input.keyboard.on('keydown-I', () => {
+      this.player.setVelocity(0, 0);
+      this.scene.launch('InventoryScene', { from: this.scene.key });
+    });
   }
 
   update() {

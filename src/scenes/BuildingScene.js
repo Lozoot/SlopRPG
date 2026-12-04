@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { doAction, describeCost, describeHours } from '../systems/actions.js';
+import { doAction, describeCost, describeHours, actionLabel } from '../systems/actions.js';
 import { jobStatus } from '../systems/jobs.js';
 import { makeButton } from '../ui/button.js';
 import { playAreaMusic } from '../audio/music.js';
@@ -58,7 +58,11 @@ export default class BuildingScene extends Phaser.Scene {
         .setOrigin(0.5);
       this.updateStatus();
     }
-    const buttonsTop = hasJobs ? 250 : 210;
+    // Many buttons (like the Store) use a smaller, tighter layout
+    const compact = actions.length > 3;
+    const buttonsTop = hasJobs ? 250 : compact ? 195 : 210;
+    const buttonGap = compact ? 48 : 64;
+    const buttonFont = compact ? '20px' : '26px';
 
     if (actions.length === 0) {
       this.add
@@ -70,19 +74,19 @@ export default class BuildingScene extends Phaser.Scene {
         .setOrigin(0.5);
     }
     actions.forEach((action, i) => {
-      const label = `${action.label}  (${describeCost(action)})`;
-      makeButton(this, width / 2, buttonsTop + i * 64, label, () => {
+      const label = `${actionLabel(action)}  (${describeCost(action)})`;
+      makeButton(this, width / 2, buttonsTop + i * buttonGap, label, () => {
         const result = doAction(b, action);
         this.showMessage(result.message, result.ok);
         this.updateStatus();
-      });
+      }, buttonFont);
     });
 
     // Result of the last action
     this.message = this.add
-      .text(width / 2, height - 150, '', {
+      .text(width / 2, height - 100, '', {
         fontFamily: 'Arial, sans-serif',
-        fontSize: '22px',
+        fontSize: '20px',
         color: '#ffffff',
         stroke: '#000000',
         strokeThickness: 4,
@@ -90,10 +94,10 @@ export default class BuildingScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
-    makeButton(this, width / 2, height - 90, 'Leave', () => this.leave(), '28px');
+    makeButton(this, width / 2, height - 55, 'Leave', () => this.leave(), '24px');
 
     this.add
-      .text(width / 2, height - 40, 'or press Esc', {
+      .text(width / 2, height - 18, 'or press Esc  ·  I for items', {
         fontFamily: 'Arial, sans-serif',
         fontSize: '16px',
         color: '#eeeeee',
@@ -101,6 +105,9 @@ export default class BuildingScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.input.keyboard.once('keydown-ESC', () => this.leave());
+    this.input.keyboard.on('keydown-I', () => {
+      this.scene.launch('InventoryScene', { from: this.scene.key });
+    });
   }
 
   updateStatus() {

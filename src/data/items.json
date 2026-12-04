@@ -1,0 +1,29 @@
+[
+  {
+    "id": "energy_drink", "name": "Energy Drink", "price": 15, "kind": "consumable",
+    "short": "+30 energy",
+    "use": { "energy": 30 }
+  },
+  {
+    "id": "library_card", "name": "Library Card", "price": 40, "kind": "permanent",
+    "short": "+2 INT per study, 24h Library",
+    "actionBonus": { "study": { "intelligence": 1 } },
+    "unlocks": "library"
+  },
+  {
+    "id": "fancy_outfit", "name": "Fancy Outfit", "price": 80, "kind": "permanent",
+    "short": "+2 CHA per socialize",
+    "actionBonus": { "socialize": { "charm": 1 } }
+  },
+  {
+    "id": "gym_membership", "name": "Gym Membership", "price": 100, "kind": "permanent",
+    "short": "+2 STR per train, 24h Gym",
+    "actionBonus": { "train": { "strength": 1 } },
+    "unlocks": "gym"
+  },
+  {
+    "id": "rgb_keyboard", "name": "RGB Keyboard", "price": 150, "kind": "permanent",
+    "short": "+$10 per shift",
+    "payBonus": 10
+  }
+]
