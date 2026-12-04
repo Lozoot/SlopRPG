@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { GAME_WIDTH, GAME_HEIGHT, BACKGROUND_COLOR, GAME_TITLE } from './config.js';
 import BootScene from './scenes/BootScene.js';
 import TitleScene from './scenes/TitleScene.js';
+import TownScene from './scenes/TownScene.js';
 
 const config = {
   type: Phaser.AUTO,
@@ -22,7 +23,7 @@ const config = {
       debug: false,
     },
   },
-  scene: [BootScene, TitleScene],
+  scene: [BootScene, TitleScene, TownScene],
 };
 
 export default new Phaser.Game(config);

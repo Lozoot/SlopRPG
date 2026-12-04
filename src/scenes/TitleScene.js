@@ -18,5 +18,17 @@ export default class TitleScene extends Phaser.Scene {
         strokeThickness: 8,
       })
       .setOrigin(0.5);
+
+    this.add
+      .text(width / 2, height / 2 + 80, 'Press Enter to start', {
+        fontFamily: 'Arial, sans-serif',
+        fontSize: '24px',
+        color: '#cccccc',
+      })
+      .setOrigin(0.5);
+
+    this.input.keyboard.once('keydown-ENTER', () => {
+      this.scene.start('TownScene');
+    });
   }
 }

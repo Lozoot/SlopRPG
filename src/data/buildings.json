@@ -1,0 +1,8 @@
+[
+  { "id": "home", "name": "Home", "x": 120, "y": 200, "width": 260, "height": 200, "color": "#8e6e53" },
+  { "id": "gym", "name": "Gym", "x": 520, "y": 160, "width": 300, "height": 260, "color": "#c0392b" },
+  { "id": "library", "name": "Library", "x": 1120, "y": 160, "width": 320, "height": 260, "color": "#2e86c1" },
+  { "id": "bar", "name": "Bar", "x": 1560, "y": 200, "width": 240, "height": 200, "color": "#8e44ad" },
+  { "id": "jobsite", "name": "Job Site", "x": 160, "y": 820, "width": 360, "height": 260, "color": "#d68910" },
+  { "id": "store", "name": "Store", "x": 1180, "y": 840, "width": 300, "height": 220, "color": "#17a589" }
+]

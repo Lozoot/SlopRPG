@@ -18,11 +18,11 @@ Work on one phase at a time, and commit and push after each phase works.
 _Status: all tasks done and the blank screen works locally. Waiting on GitHub Pages being turned on to pass this check._
 
 ## Phase 1: Walk around ✅ MVP
-- [ ] Draw a stick-figure player with Phaser Graphics
-- [ ] Move with WASD and the arrow keys
-- [ ] Draw a simple town map with buildings as labeled rectangles
-- [ ] Keep the player inside the map edges and out of building walls
-- [ ] Camera follows the player if the map is bigger than the screen
+- [x] Draw a stick-figure player with Phaser Graphics
+- [x] Move with WASD and the arrow keys
+- [x] Draw a simple town map with buildings as labeled rectangles
+- [x] Keep the player inside the map edges and out of building walls
+- [x] Camera follows the player if the map is bigger than the screen
 
 **Done when:** you can walk the whole map without leaving its edges.
 
