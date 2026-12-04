@@ -43,7 +43,7 @@ export function buyItem(id) {
 
   gameState.money -= item.price;
   gameState.inventory[id] = countOf(id) + 1;
-  const extra = item.kind === 'permanent' ? ` ${item.short}.` : ' Use it from your inventory (I).';
+  const extra = item.kind === 'permanent' ? ` ${item.short}.` : ' Use it from your inventory (I / Y).';
   return { ok: true, message: `You bought the ${item.name}.${extra}` };
 }
 

@@ -24,7 +24,7 @@ export default class UIScene extends Phaser.Scene {
       .setOrigin(0, 0.5);
 
     this.add
-      .text(width - 12, BAR_HEIGHT / 2, '[I] Items', {
+      .text(width - 12, BAR_HEIGHT / 2, '[I / Y] Items', {
         fontFamily: 'Arial, sans-serif',
         fontSize: '18px',
         color: '#ffe066',

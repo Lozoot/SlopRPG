@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 import { doAction, describeCost, describeHours, actionLabel } from '../systems/actions.js';
 import { jobStatus } from '../systems/jobs.js';
-import { makeButton } from '../ui/button.js';
+import Menu from '../ui/Menu.js';
+import { createControls } from '../ui/controls.js';
 import { playAreaMusic } from '../audio/music.js';
 
 export default class BuildingScene extends Phaser.Scene {
@@ -64,6 +65,10 @@ export default class BuildingScene extends Phaser.Scene {
     const buttonGap = compact ? 48 : 64;
     const buttonFont = compact ? '20px' : '26px';
 
+    // Controls first, so they read input before the menu does each frame
+    this.controls = createControls(this);
+    this.menu = new Menu(this, this.controls);
+
     if (actions.length === 0) {
       this.add
         .text(width / 2, height / 2, 'Nothing to do here yet.', {
@@ -75,7 +80,7 @@ export default class BuildingScene extends Phaser.Scene {
     }
     actions.forEach((action, i) => {
       const label = `${actionLabel(action)}  (${describeCost(action)})`;
-      makeButton(this, width / 2, buttonsTop + i * buttonGap, label, () => {
+      this.menu.addButton(width / 2, buttonsTop + i * buttonGap, label, () => {
         const result = doAction(b, action);
         this.showMessage(result.message, result.ok);
         this.updateStatus();
@@ -94,20 +99,24 @@ export default class BuildingScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
-    makeButton(this, width / 2, height - 55, 'Leave', () => this.leave(), '24px');
+    this.menu.addButton(width / 2, height - 55, 'Leave', () => this.leave(), '24px');
 
     this.add
-      .text(width / 2, height - 18, 'or press Esc  ·  I for items', {
+      .text(width / 2, height - 18, 'Arrows + Enter, or click  ·  Esc / B to leave  ·  I / Y for items', {
         fontFamily: 'Arial, sans-serif',
         fontSize: '16px',
         color: '#eeeeee',
       })
       .setOrigin(0.5);
 
-    this.input.keyboard.once('keydown-ESC', () => this.leave());
-    this.input.keyboard.on('keydown-I', () => {
+  }
+
+  update() {
+    if (this.controls.pressed('back')) {
+      this.leave();
+    } else if (this.controls.pressed('inventory')) {
       this.scene.launch('InventoryScene', { from: this.scene.key });
-    });
+    }
   }
 
   updateStatus() {

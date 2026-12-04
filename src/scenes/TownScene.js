@@ -9,6 +9,7 @@ import {
 } from '../systems/buildings.js';
 import { isOpen, formatHour } from '../systems/actions.js';
 import Player from '../entities/Player.js';
+import { createControls } from '../ui/controls.js';
 import { playAreaMusic } from '../audio/music.js';
 
 const GRASS_COLOR = 0x6ab04c;
@@ -86,17 +87,18 @@ export default class TownScene extends Phaser.Scene {
       .setScrollFactor(0)
       .setVisible(false);
 
-    this.enterKey = this.input.keyboard.addKey('E');
-
-    // I opens the inventory on top of the town (and pauses it)
-    this.input.keyboard.on('keydown-I', () => {
-      this.player.setVelocity(0, 0);
-      this.scene.launch('InventoryScene', { from: this.scene.key });
-    });
+    this.controls = createControls(this);
   }
 
   update() {
-    this.player.move();
+    this.player.move(this.controls.moveVector());
+
+    // I / Y opens the inventory on top of the town (and pauses it)
+    if (this.controls.pressed('inventory')) {
+      this.player.setVelocity(0, 0);
+      this.scene.launch('InventoryScene', { from: this.scene.key });
+      return;
+    }
 
     const building = findBuildingAtDoor(this.player.x, this.player.y);
     if (building) {
@@ -105,9 +107,9 @@ export default class TownScene extends Phaser.Scene {
           .setText(`${building.name} is closed (opens ${formatHour(building.open)})`)
           .setVisible(true);
       } else {
-        this.prompt.setText(`Press E to enter ${building.name}`).setVisible(true);
+        this.prompt.setText(`Press E / A to enter ${building.name}`).setVisible(true);
       }
-      if (isOpen(building) && Phaser.Input.Keyboard.JustDown(this.enterKey)) {
+      if (isOpen(building) && this.controls.pressed('interact')) {
         this.scene.start('BuildingScene', { building });
       }
     } else {

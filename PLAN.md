@@ -71,6 +71,14 @@ _Status: all tasks done and the blank screen works locally. Waiting on GitHub Pa
 
 **Done when:** items persist and do something.
 
+## Phase 6.5: Controller and keyboard menus
+- [x] Walk with a controller's left stick or D-pad
+- [x] Shared menu helper: a highlighted button you move with the D-pad, stick or arrow keys, confirm with A / Enter, and back out of with B / Esc
+- [x] Building screens, the Store and the inventory use it
+- [x] Controller buttons to start the game, enter buildings and open the inventory
+
+**Done when:** you can play the whole game with only a controller, or only a keyboard.
+
 ## Phase 7: Save/load
 - [ ] Save `GameState` to `localStorage` when sleeping at Home
 - [ ] Load on startup, with a "Continue" / "New Game" choice

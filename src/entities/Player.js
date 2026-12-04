@@ -35,32 +35,11 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     scene.add.existing(this);
     scene.physics.add.existing(this);
     this.setCollideWorldBounds(true);
-
-    this.keys = scene.input.keyboard.addKeys({
-      up: 'W',
-      down: 'S',
-      left: 'A',
-      right: 'D',
-      arrowUp: 'UP',
-      arrowDown: 'DOWN',
-      arrowLeft: 'LEFT',
-      arrowRight: 'RIGHT',
-    });
   }
 
-  // Call this every frame from the scene's update().
-  move() {
-    const k = this.keys;
-    const direction = new Phaser.Math.Vector2(0, 0);
-
-    if (k.left.isDown || k.arrowLeft.isDown) direction.x -= 1;
-    if (k.right.isDown || k.arrowRight.isDown) direction.x += 1;
-    if (k.up.isDown || k.arrowUp.isDown) direction.y -= 1;
-    if (k.down.isDown || k.arrowDown.isDown) direction.y += 1;
-
-    // normalize() keeps diagonal movement the same speed as straight movement
-    direction.normalize().scale(PLAYER_SPEED);
-    this.setVelocity(direction.x, direction.y);
+  // Call every frame with a direction from controls.moveVector() (length 0..1).
+  move(direction) {
+    this.setVelocity(direction.x * PLAYER_SPEED, direction.y * PLAYER_SPEED);
 
     // Face the direction you're walking
     if (direction.x < 0) this.setFlipX(true);

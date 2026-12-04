@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { GAME_TITLE } from '../config.js';
 import { newGame } from '../systems/GameState.js';
 import { playAreaMusic } from '../audio/music.js';
+import { createControls } from '../ui/controls.js';
 
 export default class TitleScene extends Phaser.Scene {
   constructor() {
@@ -24,17 +25,21 @@ export default class TitleScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.add
-      .text(width / 2, height / 2 + 80, 'Press Enter to start', {
+      .text(width / 2, height / 2 + 80, 'Press Enter or A to start', {
         fontFamily: 'Arial, sans-serif',
         fontSize: '24px',
         color: '#cccccc',
       })
       .setOrigin(0.5);
 
-    this.input.keyboard.once('keydown-ENTER', () => {
+    this.controls = createControls(this);
+  }
+
+  update() {
+    if (this.controls.pressed('start')) {
       newGame();
       this.scene.launch('UIScene'); // HUD bar, stays on top of every scene
       this.scene.start('TownScene');
-    });
+    }
   }
 }

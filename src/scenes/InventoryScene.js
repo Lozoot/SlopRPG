@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { ownedItems, useItem } from '../systems/inventory.js';
-import { makeButton } from '../ui/button.js';
+import Menu from '../ui/Menu.js';
+import { createControls } from '../ui/controls.js';
 
 const TOP = 36; // below the HUD bar
 
@@ -29,6 +30,8 @@ export default class InventoryScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
+    this.controls = createControls(this);
+    this.menu = new Menu(this, this.controls);
     this.rows = this.add.group();
     this.drawRows();
 
@@ -42,21 +45,24 @@ export default class InventoryScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.add
-      .text(width / 2, height - 30, 'Press I or Esc to close', {
+      .text(width / 2, height - 30, 'Press I / Y or Esc / B to close', {
         fontFamily: 'Arial, sans-serif',
         fontSize: '16px',
         color: '#cccccc',
       })
       .setOrigin(0.5);
 
-    this.input.keyboard.on('keydown-I', () => this.close());
-    this.input.keyboard.on('keydown-ESC', () => this.close());
+  }
+
+  update() {
+    if (this.controls.pressed('back') || this.controls.pressed('inventory')) this.close();
   }
 
   // One row per owned item: name, count, what it does, and a Use button for consumables.
   drawRows() {
     const { width, height } = this.scale;
     this.rows.clear(true, true);
+    this.menu.clear();
 
     const owned = ownedItems();
     if (owned.length === 0) {
@@ -88,14 +94,12 @@ export default class InventoryScene extends Phaser.Scene {
       );
 
       if (item.kind === 'consumable') {
-        this.rows.add(
-          makeButton(this, width - 170, y, 'Use', () => {
-            const result = useItem(item.id);
-            this.message.setText(result.message).setColor(result.ok ? '#b8ffb8' : '#ffb8b8');
-            // Redraw next tick, not while this button is still handling its click
-            this.time.delayedCall(0, () => this.drawRows());
-          }, '18px'),
-        );
+        this.menu.addButton(width - 170, y, 'Use', () => {
+          const result = useItem(item.id);
+          this.message.setText(result.message).setColor(result.ok ? '#b8ffb8' : '#ffb8b8');
+          // Redraw next tick, not while this button is still handling its click
+          this.time.delayedCall(0, () => this.drawRows());
+        }, '18px');
       }
     });
   }

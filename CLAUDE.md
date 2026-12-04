@@ -52,6 +52,7 @@ vite.config.js       # Vite config (base path /SlopRPG/)
 - One scene per file, default export, class name = scene key (`super('TitleScene')`). Register new scenes in the `scene` array in `src/main.js`.
 - Put game-wide constants in `src/config.js`, not hardcoded in scenes.
 - Load assets from `public/assets/` with relative paths (`this.load.image('key', 'assets/foo.png')`) so they resolve under the `/SlopRPG/` base path. Never use a leading `/`.
+- **Input:** don't read keys or controller buttons directly. Use `createControls(scene)` from `src/ui/controls.js` (actions like `confirm`, `back`, `interact`, `inventory`, and `moveVector()`), and build any list of buttons with `Menu` from `src/ui/Menu.js`, so every screen works with keyboard, mouse and controller.
 - Arcade physics is enabled with zero gravity (top-down movement). Resolution is 960x540, scaled with `Phaser.Scale.FIT`.
 
 ## Game design reference

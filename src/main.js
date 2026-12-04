@@ -15,6 +15,9 @@ const config = {
   height: GAME_HEIGHT,
   backgroundColor: BACKGROUND_COLOR,
   pixelArt: true,
+  input: {
+    gamepad: true, // controller support
+  },
   scale: {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
