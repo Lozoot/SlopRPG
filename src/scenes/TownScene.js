@@ -1,15 +1,28 @@
 import Phaser from 'phaser';
 import { MAP_WIDTH, MAP_HEIGHT } from '../config.js';
 import buildings from '../data/buildings.json';
+import {
+  getBuilding,
+  getDoor,
+  getExitPoint,
+  findBuildingAtDoor,
+} from '../systems/buildings.js';
 import Player from '../entities/Player.js';
 
 const GRASS_COLOR = 0x6ab04c;
 const ROAD_COLOR = 0x7f8c8d;
 const ROAD_WIDTH = 80;
+const DOOR_COLOR = 0x3b2414;
+const START_POSITION = { x: 250, y: 640 }; // on the road below Home
 
 export default class TownScene extends Phaser.Scene {
   constructor() {
     super('TownScene');
+  }
+
+  // data.exitFrom is the id of the building the player just left (if any)
+  init(data) {
+    this.exitFrom = data.exitFrom;
   }
 
   create() {
@@ -28,6 +41,11 @@ export default class TownScene extends Phaser.Scene {
         .setStrokeStyle(4, 0x222222);
       this.walls.add(rect);
 
+      const door = getDoor(b);
+      this.add
+        .rectangle(door.x, door.y, door.width, door.height, DOOR_COLOR)
+        .setOrigin(0);
+
       this.add
         .text(b.x + b.width / 2, b.y + b.height / 2, b.name, {
           fontFamily: 'Arial, sans-serif',
@@ -39,17 +57,45 @@ export default class TownScene extends Phaser.Scene {
         .setOrigin(0.5);
     }
 
-    // Player starts on the road below Home
-    this.player = new Player(this, 250, 640);
+    // Player starts outside the building they just left, or at the start point
+    const exitBuilding = this.exitFrom && getBuilding(this.exitFrom);
+    const start = exitBuilding ? getExitPoint(exitBuilding) : START_POSITION;
+    this.player = new Player(this, start.x, start.y);
     this.physics.add.collider(this.player, this.walls);
 
     // Keep the player inside the map, and the camera following them
     this.physics.world.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT);
     this.cameras.main.setBounds(0, 0, MAP_WIDTH, MAP_HEIGHT);
     this.cameras.main.startFollow(this.player, true);
+
+    // "Press E to enter" prompt, fixed to the bottom of the screen
+    const { width, height } = this.scale;
+    this.prompt = this.add
+      .text(width / 2, height - 40, '', {
+        fontFamily: 'Arial, sans-serif',
+        fontSize: '22px',
+        color: '#ffffff',
+        backgroundColor: '#000000aa',
+        padding: { x: 16, y: 8 },
+      })
+      .setOrigin(0.5)
+      .setScrollFactor(0)
+      .setVisible(false);
+
+    this.enterKey = this.input.keyboard.addKey('E');
   }
 
   update() {
     this.player.move();
+
+    const building = findBuildingAtDoor(this.player.x, this.player.y);
+    if (building) {
+      this.prompt.setText(`Press E to enter ${building.name}`).setVisible(true);
+      if (Phaser.Input.Keyboard.JustDown(this.enterKey)) {
+        this.scene.start('BuildingScene', { building });
+      }
+    } else {
+      this.prompt.setVisible(false);
+    }
   }
 }

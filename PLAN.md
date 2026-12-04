@@ -27,11 +27,11 @@ _Status: all tasks done and the blank screen works locally. Waiting on GitHub Pa
 **Done when:** you can walk the whole map without leaving its edges.
 
 ## Phase 2: Enter buildings ✅ MVP
-- [ ] Each building has a door zone
-- [ ] Show an "E to enter" prompt when standing at a door
-- [ ] Pressing E opens that building's menu or screen
-- [ ] Pressing Esc (or a Leave button) returns to the town at the door
-- [ ] Building names and positions come from `src/data/buildings.json`
+- [x] Each building has a door zone
+- [x] Show an "E to enter" prompt when standing at a door
+- [x] Pressing E opens that building's menu or screen
+- [x] Pressing Esc (or a Leave button) returns to the town at the door
+- [x] Building names and positions come from `src/data/buildings.json`
 
 **Done when:** each building opens its own menu.
 
