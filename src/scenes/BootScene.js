@@ -6,8 +6,8 @@ export default class BootScene extends Phaser.Scene {
   }
 
   preload() {
-    // Load shared assets here, e.g.:
-    // this.load.image('player', 'assets/player.png');
+    // Load shared assets here
+    this.load.audio('music', 'assets/music.mp3');
   }
 
   create() {
