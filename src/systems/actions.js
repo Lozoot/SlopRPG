@@ -3,7 +3,9 @@
 //   { "id": "train", "label": "Train", "hours": 2, "energy": 10, "money": 0,
 //     "effects": { "strength": 1 }, "message": "You trained." }
 // or { "id": "sleep", "label": "Sleep", "type": "sleep" }
+// Types "apply" and "work" are job actions, handled by jobs.js.
 import { gameState, START_HOUR, DAY_END } from './GameState.js';
+import { currentJob, applyForJob, workShift } from './jobs.js';
 
 export const STAT_NAMES = {
   strength: 'Strength',
@@ -58,6 +60,12 @@ export function checkAction(building, action) {
       reason: `Not enough time. ${building.name} closes at ${formatHour(building.close)}.`,
     };
   }
+  if (action.type === 'apply' && currentJob()) {
+    return { ok: false, reason: `You already work here as ${currentJob().title}.` };
+  }
+  if (action.type === 'work' && !currentJob()) {
+    return { ok: false, reason: "You don't work here. Apply for a job first." };
+  }
   if (gameState.energy < (action.energy || 0)) {
     return { ok: false, reason: 'Not enough energy. Go home and sleep.' };
   }
@@ -83,6 +91,10 @@ export function doAction(building, action) {
   gameState.hour += action.hours || 0;
   gameState.energy -= action.energy || 0;
   gameState.money -= action.money || 0;
+
+  // Job actions hand off to jobs.js
+  if (action.type === 'apply') return { ok: true, message: applyForJob() };
+  if (action.type === 'work') return { ok: true, message: workShift() };
 
   const gains = [];
   for (const [stat, amount] of Object.entries(action.effects || {})) {

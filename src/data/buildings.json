@@ -28,7 +28,11 @@
   },
   {
     "id": "jobsite", "name": "Job Site", "x": 160, "y": 820, "width": 360, "height": 260, "color": "#d68910", "doorSide": "top",
-    "open": 9, "close": 17
+    "open": 8, "close": 18,
+    "actions": [
+      { "id": "apply", "label": "Apply", "type": "apply", "hours": 1, "energy": 0 },
+      { "id": "work", "label": "Work a shift", "type": "work", "hours": 4, "energy": 20 }
+    ]
   },
   {
     "id": "store", "name": "Store", "x": 1180, "y": 840, "width": 300, "height": 220, "color": "#17a589", "doorSide": "top",

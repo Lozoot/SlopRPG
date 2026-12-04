@@ -20,6 +20,8 @@ export function newGame() {
     maxEnergy: MAX_ENERGY,
     day: 1,
     hour: START_HOUR,
+    job: null, // id from src/data/jobs.json, or null if unemployed
+    shiftsInJob: 0, // shifts worked since the last promotion
   });
 }
 

@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { doAction, describeCost, describeHours } from '../systems/actions.js';
+import { jobStatus } from '../systems/jobs.js';
 import { makeButton } from '../ui/button.js';
 import { playAreaMusic } from '../audio/music.js';
 
@@ -41,6 +42,24 @@ export default class BuildingScene extends Phaser.Scene {
 
     // One button per action listed in buildings.json
     const actions = b.actions || [];
+
+    // Buildings with job actions show where you stand on the job ladder
+    const hasJobs = actions.some((a) => a.type === 'apply' || a.type === 'work');
+    if (hasJobs) {
+      this.status = this.add
+        .text(width / 2, 195, '', {
+          fontFamily: 'Arial, sans-serif',
+          fontSize: '18px',
+          color: '#ffffff',
+          stroke: '#000000',
+          strokeThickness: 3,
+          align: 'center',
+        })
+        .setOrigin(0.5);
+      this.updateStatus();
+    }
+    const buttonsTop = hasJobs ? 250 : 210;
+
     if (actions.length === 0) {
       this.add
         .text(width / 2, height / 2, 'Nothing to do here yet.', {
@@ -52,9 +71,10 @@ export default class BuildingScene extends Phaser.Scene {
     }
     actions.forEach((action, i) => {
       const label = `${action.label}  (${describeCost(action)})`;
-      makeButton(this, width / 2, 210 + i * 64, label, () => {
+      makeButton(this, width / 2, buttonsTop + i * 64, label, () => {
         const result = doAction(b, action);
         this.showMessage(result.message, result.ok);
+        this.updateStatus();
       });
     });
 
@@ -81,6 +101,10 @@ export default class BuildingScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.input.keyboard.once('keydown-ESC', () => this.leave());
+  }
+
+  updateStatus() {
+    if (this.status) this.status.setText(jobStatus());
   }
 
   showMessage(text, ok) {

@@ -54,10 +54,10 @@ _Status: all tasks done and the blank screen works locally. Waiting on GitHub Pa
 **Done when:** you can train each stat.
 
 ## Phase 5: Jobs ✅ MVP
-- [ ] Define a job ladder in `src/data/jobs.json` (title, pay per shift, stat requirements)
-- [ ] Apply for a job at the job site if you meet the requirements
-- [ ] Work a shift to earn money (costs time and energy)
-- [ ] Get promoted after enough shifts if your stats qualify
+- [x] Define a job ladder in `src/data/jobs.json` (title, pay per shift, stat requirements)
+- [x] Apply for a job at the job site if you meet the requirements
+- [x] Work a shift to earn money (costs time and energy)
+- [x] Get promoted after enough shifts if your stats qualify
 
 **Done when:** you earn money and get promoted.
 

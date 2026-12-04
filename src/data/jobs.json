@@ -1,0 +1,11 @@
+{
+  "company": "Slop Co.",
+  "shiftsForPromotion": 5,
+  "jobs": [
+    { "id": "intern", "title": "Prompt Intern", "pay": 20, "requires": {} },
+    { "id": "junior", "title": "Junior Vibe Coder", "pay": 35, "requires": { "strength": 3 } },
+    { "id": "senior", "title": "Senior Prompt Engineer", "pay": 55, "requires": { "intelligence": 5, "charm": 3 } },
+    { "id": "head", "title": "Head of Vibes", "pay": 80, "requires": { "intelligence": 10, "charm": 8 } },
+    { "id": "ceo", "title": "CEO of Slop Co.", "pay": 120, "requires": { "strength": 5, "intelligence": 15, "charm": 15 } }
+  ]
+}
