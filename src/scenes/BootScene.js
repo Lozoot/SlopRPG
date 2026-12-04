@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { loadMusic } from '../audio/music.js';
 
 export default class BootScene extends Phaser.Scene {
   constructor() {
@@ -7,7 +8,7 @@ export default class BootScene extends Phaser.Scene {
 
   preload() {
     // Load shared assets here
-    this.load.audio('music', 'assets/music.mp3');
+    loadMusic(this);
   }
 
   create() {

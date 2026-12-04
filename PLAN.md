@@ -36,11 +36,11 @@ _Status: all tasks done and the blank screen works locally. Waiting on GitHub Pa
 **Done when:** each building opens its own menu.
 
 ## Phase 3: Stats and time ✅ MVP
-- [ ] Create a single `GameState` holding stats (Strength, Intelligence, Charm), money, energy, day, and hour
-- [ ] HUD that always shows stats, money, energy, day, and time
-- [ ] Actions cost time and energy
-- [ ] Block actions when there isn't enough energy or the building is closed
-- [ ] Sleeping ends the day, restores energy, and advances the day counter
+- [x] Create a single `GameState` holding stats (Strength, Intelligence, Charm), money, energy, day, and hour
+- [x] HUD that always shows stats, money, energy, day, and time
+- [x] Actions cost time and energy
+- [x] Block actions when there isn't enough energy or the building is closed
+- [x] Sleeping ends the day, restores energy, and advances the day counter
 
 **Done when:** actions cost time and energy, and sleeping advances the day.
 
@@ -118,4 +118,5 @@ _Status: all tasks done and the blank screen works locally. Waiting on GitHub Pa
 ## Idea parking lot
 Put ideas here instead of building them early.
 - "Slop" stat as a theme twist
+- Uses for the Luck stat (LUK): Casino odds, random events, combat crits
 -

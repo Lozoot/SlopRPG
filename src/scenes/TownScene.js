@@ -8,6 +8,7 @@ import {
   findBuildingAtDoor,
 } from '../systems/buildings.js';
 import Player from '../entities/Player.js';
+import { playAreaMusic } from '../audio/music.js';
 
 const GRASS_COLOR = 0x6ab04c;
 const ROAD_COLOR = 0x7f8c8d;
@@ -26,6 +27,8 @@ export default class TownScene extends Phaser.Scene {
   }
 
   create() {
+    playAreaMusic(this, 'town');
+
     // Ground and roads
     this.add.rectangle(0, 0, MAP_WIDTH, MAP_HEIGHT, GRASS_COLOR).setOrigin(0);
     this.add.rectangle(0, 600, MAP_WIDTH, ROAD_WIDTH, ROAD_COLOR).setOrigin(0);

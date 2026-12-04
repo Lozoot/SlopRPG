@@ -1,4 +1,7 @@
 import Phaser from 'phaser';
+import { doAction, describeCost } from '../systems/actions.js';
+import { makeButton } from '../ui/button.js';
+import { playAreaMusic } from '../audio/music.js';
 
 export default class BuildingScene extends Phaser.Scene {
   constructor() {
@@ -13,6 +16,7 @@ export default class BuildingScene extends Phaser.Scene {
     const { width, height } = this.scale;
     const b = this.building;
 
+    playAreaMusic(this, 'building', b);
     this.cameras.main.setBackgroundColor(b.color);
 
     this.add
@@ -25,28 +29,38 @@ export default class BuildingScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
-    this.add
-      .text(width / 2, height / 2, 'Nothing to do here yet.', {
+    // One button per action listed in buildings.json
+    const actions = b.actions || [];
+    if (actions.length === 0) {
+      this.add
+        .text(width / 2, height / 2, 'Nothing to do here yet.', {
+          fontFamily: 'Arial, sans-serif',
+          fontSize: '24px',
+          color: '#ffffff',
+        })
+        .setOrigin(0.5);
+    }
+    actions.forEach((action, i) => {
+      const label = `${action.label}  (${describeCost(action)})`;
+      makeButton(this, width / 2, 190 + i * 64, label, () => {
+        const result = doAction(b, action);
+        this.showMessage(result.message, result.ok);
+      });
+    });
+
+    // Result of the last action
+    this.message = this.add
+      .text(width / 2, height - 150, '', {
         fontFamily: 'Arial, sans-serif',
-        fontSize: '24px',
+        fontSize: '22px',
         color: '#ffffff',
+        stroke: '#000000',
+        strokeThickness: 4,
+        align: 'center',
       })
       .setOrigin(0.5);
 
-    // Leave button
-    const leave = this.add
-      .text(width / 2, height - 90, 'Leave', {
-        fontFamily: 'Arial, sans-serif',
-        fontSize: '28px',
-        color: '#ffffff',
-        backgroundColor: '#222222',
-        padding: { x: 24, y: 10 },
-      })
-      .setOrigin(0.5)
-      .setInteractive({ useHandCursor: true });
-    leave.on('pointerover', () => leave.setBackgroundColor('#444444'));
-    leave.on('pointerout', () => leave.setBackgroundColor('#222222'));
-    leave.on('pointerdown', () => this.leave());
+    makeButton(this, width / 2, height - 90, 'Leave', () => this.leave(), '28px');
 
     this.add
       .text(width / 2, height - 40, 'or press Esc', {
@@ -57,6 +71,10 @@ export default class BuildingScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.input.keyboard.once('keydown-ESC', () => this.leave());
+  }
+
+  showMessage(text, ok) {
+    this.message.setText(text).setColor(ok ? '#b8ffb8' : '#ffb8b8');
   }
 
   leave() {

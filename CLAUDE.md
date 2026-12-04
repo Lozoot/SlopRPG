@@ -29,6 +29,7 @@ src/
   systems/           # Game logic with no Phaser dependency (stats, time, jobs, inventory, save)
   data/              # JSON game data: buildings, jobs, items, events
   ui/                # HUD and menu helpers
+  audio/             # Music player (crossfades between areas; tracks set in src/data/music.json)
 public/
   assets/            # Images and sounds (placeholders are fine)
 .github/workflows/
@@ -55,7 +56,7 @@ vite.config.js       # Vite config (base path /SlopRPG/)
 
 ## Game design reference
 
-- **Stats:** Strength, Intelligence, Charm (possibly a "Slop" stat later)
+- **Stats:** Strength, Intelligence, Charm, Luck (shown as STR / INT / CHA / LUK; Luck has no uses yet; possibly a "Slop" stat later)
 - **Resources:** Money, Energy, Time (the day is split into hours, and sleeping ends the day and restores energy)
 - **Buildings:** Gym (+Strength), Library (+Intelligence), Bar (+Charm), Job site (money), Store (items), Home (sleep and save), Casino/Bank (optional)
 - **Progression:** a job ladder with stat requirements; promotions pay more

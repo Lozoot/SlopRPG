@@ -1,0 +1,11 @@
+{
+  "tracks": {
+    "music": "assets/music.mp3",
+    "music2": "assets/music2.mp3"
+  },
+  "areas": {
+    "title": "music",
+    "town": "music",
+    "building": "music2"
+  }
+}
